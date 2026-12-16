@@ -42,7 +42,7 @@ const TIMELINE = resumeContent.timeline;
 function useScrollReveal() {
   useEffect(() => {
     const targets = document.querySelectorAll(
-      ".scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale"
+      ".scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale",
     );
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       targets.forEach((target) => target.classList.add("is-visible"));
@@ -58,7 +58,7 @@ function useScrollReveal() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
     );
     targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
@@ -76,35 +76,19 @@ function Label({ children }: { children: ReactNode }) {
   return <span className="section-label">{children}</span>;
 }
 
-function H2({
-  children,
-  light,
-}: {
-  children: ReactNode;
-  light: boolean;
-}) {
+function H2({ children, light }: { children: ReactNode; light: boolean }) {
   void light;
   return (
-    <h2
-      className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight mb-3 text-[var(--color-text-primary)]"
-    >
+    <h2 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight mb-3 text-[var(--color-text-primary)]">
       {children}
     </h2>
   );
 }
 
-function Sub({
-  children,
-  light,
-}: {
-  children: ReactNode;
-  light: boolean;
-}) {
+function Sub({ children, light }: { children: ReactNode; light: boolean }) {
   void light;
   return (
-    <p
-      className="text-[15px] leading-relaxed text-[var(--color-text-secondary)]"
-    >
+    <p className="text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
       {children}
     </p>
   );
@@ -149,7 +133,9 @@ function Navbar({ light, onToggle }: { light: boolean; onToggle: () => void }) {
           <span className="navbar-initials g-text text-base font-extrabold">
             {portfolioContent.brand.initials}
           </span>
-          <span className={`navbar-name ml-2 ${t2(light)} hidden sm:inline font-normal`}>
+          <span
+            className={`navbar-name ml-2 ${t2(light)} hidden sm:inline font-normal`}
+          >
             · {portfolioContent.brand.name}
           </span>
         </button>
@@ -198,9 +184,18 @@ function Navbar({ light, onToggle }: { light: boolean; onToggle: () => void }) {
               className="btn btn-primary hidden sm:inline-flex opacity-50 cursor-not-allowed"
             >
               <Download size={14} />
-              Download CV
+              Download Dev CV
             </button>
           )}
+          <a
+            href={personalProfile.cvUxUrl}
+            download
+            aria-label="Download UX/UI CV"
+            className="btn btn-primary hidden lg:inline-flex"
+          >
+            <Download size={14} />
+            Download UX/UI CV
+          </a>
           <button
             type="button"
             onClick={() => setOpen(!open)}
@@ -235,9 +230,16 @@ function Navbar({ light, onToggle }: { light: boolean; onToggle: () => void }) {
               }}
               className={`font-display text-left px-3 py-2.5 rounded-md text-[13px] font-medium ${t2(light)}`}
             >
-                {item.label}
+              {item.label}
             </button>
           ))}
+          <a
+            href={personalProfile.cvUxUrl}
+            download
+            className={`font-display text-left px-3 py-2.5 rounded-md text-[13px] font-medium ${t2(light)}`}
+          >
+            Download UX/UI CV
+          </a>
         </div>
       )}
     </nav>
@@ -253,12 +255,8 @@ function Hero({ light }: { light: boolean }) {
   return (
     <section className="relative min-h-screen flex items-center pt-16 px-6 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div
-          className="hero-orb-primary absolute -top-32 -right-32 w-[600px] h-[600px] rounded-full opacity-[0.05] blur-[110px]"
-        />
-        <div
-          className="hero-orb-secondary absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full opacity-[0.03] blur-[90px]"
-        />
+        <div className="hero-orb-primary absolute -top-32 -right-32 w-[600px] h-[600px] rounded-full opacity-[0.05] blur-[110px]" />
+        <div className="hero-orb-secondary absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full opacity-[0.03] blur-[90px]" />
         <div
           className={`absolute inset-0 opacity-[0.015] ${light ? "hero-grid-light" : "hero-grid-dark"}`}
         />
@@ -267,9 +265,7 @@ function Hero({ light }: { light: boolean }) {
       <div className="relative z-10 max-w-6xl mx-auto w-full">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
           <div className="flex flex-col items-center gap-4 au shrink-0">
-            <div
-              className="photo-frame photo-surface w-[220px] h-[270px] sm:w-[250px] sm:h-[310px] flex flex-col items-center justify-center gap-3"
-            >
+            <div className="photo-frame photo-surface w-[220px] h-[270px] sm:w-[250px] sm:h-[310px] flex flex-col items-center justify-center gap-3">
               <img
                 src={personalProfile.photo}
                 alt={personalProfile.photoAlt}
@@ -302,12 +298,8 @@ function Hero({ light }: { light: boolean }) {
           </div>
 
           <div className="flex-1 text-center lg:text-left">
-            <div
-              className="hero-status inline-flex items-center gap-2 px-3 py-1.5 rounded-md border text-[11px] font-medium mb-7 au font-mono"
-            >
-              <span
-                className="hero-status-dot w-1.5 h-1.5 rounded-full animate-pulse"
-              />
+            <div className="hero-status inline-flex items-center gap-2 px-3 py-1.5 rounded-md border text-[11px] font-medium mb-7 au font-mono">
+              <span className="hero-status-dot w-1.5 h-1.5 rounded-full animate-pulse" />
               {portfolioContent.hero.availability}
             </div>
 
@@ -351,7 +343,10 @@ function Hero({ light }: { light: boolean }) {
                 {portfolioContent.hero.viewProjects}
                 <ArrowRight size={14} />
               </button>
-              <button className="btn btn-ghost" onClick={() => scrollToSection("contact")}>
+              <button
+                className="btn btn-ghost"
+                onClick={() => scrollToSection("contact")}
+              >
                 <Mail size={14} />
                 {portfolioContent.hero.contactMe}
               </button>
@@ -370,7 +365,9 @@ function Skills({ light }: { light: boolean }) {
         <div className="scroll-reveal">
           <Label>{portfolioContent.sections.skills.label}</Label>
           <H2 light={light}>{portfolioContent.sections.skills.title}</H2>
-          <Sub light={light}>{portfolioContent.sections.skills.description}</Sub>
+          <Sub light={light}>
+            {portfolioContent.sections.skills.description}
+          </Sub>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
@@ -420,10 +417,14 @@ function Skills({ light }: { light: boolean }) {
 
 function Projects({ light }: { light: boolean }) {
   const [filter] = useState<Filter>("All");
-  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
+    null,
+  );
   const list =
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
-  const selectedProject = PROJECTS.find((project) => project.id === selectedProjectId);
+  const selectedProject = PROJECTS.find(
+    (project) => project.id === selectedProjectId,
+  );
   const divider = light
     ? "border-black/[0.06]"
     : "border-[var(--color-accent-18)]";
@@ -434,9 +435,11 @@ function Projects({ light }: { light: boolean }) {
         <div className="scroll-reveal">
           <Label>{portfolioContent.sections.projects.label}</Label>
           <H2 light={light}>{portfolioContent.sections.projects.title}</H2>
-          <Sub light={light}>{portfolioContent.sections.projects.description}</Sub>
+          <Sub light={light}>
+            {portfolioContent.sections.projects.description}
+          </Sub>
         </div>
-{/*}
+        {/*}
         <div className="flex flex-wrap gap-2 mt-8" role="group" aria-label={portfolioContent.sections.projects.filterLabel}>
           {portfolioContent.sections.projects.filterOptions.map((option) => (
             <button
@@ -455,78 +458,83 @@ function Projects({ light }: { light: boolean }) {
           ))}
         </div>
 */}
-        <div className={`mt-12 ${selectedProject ? "lg:flex lg:items-start gap-6" : ""}`}>
-          <div className={`grid sm:grid-cols-2 gap-4 ${selectedProject ? "lg:flex-1" : "lg:grid-cols-3"}`} aria-live="polite">
-          {list.length === 0 ? (
-            <p className={`sm:col-span-2 lg:col-span-3 ${t2(light)}`}>
-              {portfolioContent.sections.projects.emptyResults}
-            </p>
-          ) : (
-            list.map((project, index) => (
-            <div
-              key={project.id}
-              className={`card flex flex-col overflow-hidden scroll-reveal delay-${index + 1}`}
-            >
-              <div
-                className="h-[2px]"
-                style={{
-                  background: `linear-gradient(90deg, ${ROSE}, transparent)`,
-                }}
-              />
-              <div className="p-6 flex flex-col flex-1">
-                <div className="flex items-center justify-between mb-4">
-                  <span
-                    className="text-[11px]"
-                    style={{ color: PLUM, fontFamily: "var(--font-mono)" }}
-                  >
-                    {project.year}
-                  </span>
-                  <span
-                    className="text-[11px] font-semibold px-2.5 py-1 rounded-sm"
-                    style={{
-                      background: "var(--color-accent-08)",
-                      border: "1px solid var(--color-accent-18)",
-                      color: BLUSH,
-                      fontFamily: "var(--font-mono)",
-                    }}
-                  >
-                    {project.metric}
-                  </span>
-                </div>
-                <h3
-                  className={`font-bold text-[15px] mb-3 ${t1(light)}`}
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  {project.title}
-                </h3>
-                <p
-                  className={`text-[13px] leading-relaxed flex-1 mb-5 ${t2(light)}`}
-                >
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+        <div
+          className={`mt-12 ${selectedProject ? "lg:flex lg:items-start gap-6" : ""}`}
+        >
+          <div
+            className={`grid sm:grid-cols-2 gap-4 ${selectedProject ? "lg:flex-1" : "lg:grid-cols-3"}`}
+            aria-live="polite"
+          >
+            {list.length === 0 ? (
+              <p className={`sm:col-span-2 lg:col-span-3 ${t2(light)}`}>
+                {portfolioContent.sections.projects.emptyResults}
+              </p>
+            ) : (
+              list.map((project, index) => (
                 <div
-                  className={`flex items-center gap-4 pt-4 border-t ${divider}`}
+                  key={project.id}
+                  className={`card flex flex-col overflow-hidden scroll-reveal delay-${index + 1}`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProjectId(project.id)}
-                    aria-pressed={selectedProjectId === project.id}
-                    className="btn btn-primary"
-                  >
-                    {portfolioContent.sections.projects.viewDetails}
-                  </button>
+                  <div
+                    className="h-[2px]"
+                    style={{
+                      background: `linear-gradient(90deg, ${ROSE}, transparent)`,
+                    }}
+                  />
+                  <div className="p-6 flex flex-col flex-1">
+                    <div className="flex items-center justify-between mb-4">
+                      <span
+                        className="text-[11px]"
+                        style={{ color: PLUM, fontFamily: "var(--font-mono)" }}
+                      >
+                        {project.year}
+                      </span>
+                      <span
+                        className="text-[11px] font-semibold px-2.5 py-1 rounded-sm"
+                        style={{
+                          background: "var(--color-accent-08)",
+                          border: "1px solid var(--color-accent-18)",
+                          color: BLUSH,
+                          fontFamily: "var(--font-mono)",
+                        }}
+                      >
+                        {project.metric}
+                      </span>
+                    </div>
+                    <h3
+                      className={`font-bold text-[15px] mb-3 ${t1(light)}`}
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {project.title}
+                    </h3>
+                    <p
+                      className={`text-[13px] leading-relaxed flex-1 mb-5 ${t2(light)}`}
+                    >
+                      {project.description}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 mb-5">
+                      {project.tags.map((tag) => (
+                        <span key={tag} className="tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <div
+                      className={`flex items-center gap-4 pt-4 border-t ${divider}`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProjectId(project.id)}
+                        aria-pressed={selectedProjectId === project.id}
+                        className="btn btn-primary"
+                      >
+                        {portfolioContent.sections.projects.viewDetails}
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-            ))
-          )}
+              ))
+            )}
           </div>
 
           {selectedProject && (
@@ -548,8 +556,10 @@ function Projects({ light }: { light: boolean }) {
                 </button>
               </div>
               <div>
-                  <h3 className={`font-display text-xl font-bold mb-2 ${t1(light)}`}>
-                    {selectedProject.title}
+                <h3
+                  className={`font-display text-xl font-bold mb-2 ${t1(light)}`}
+                >
+                  {selectedProject.title}
                 </h3>
                 <p className={`text-[12px] leading-relaxed mb-5 ${t2(light)}`}>
                   {selectedProject.description}
@@ -561,7 +571,22 @@ function Projects({ light }: { light: boolean }) {
                     </span>
                   ))}
                 </div>
-                <ul className={`space-y-3 text-[12px] leading-relaxed ${t2(light)}`}>
+                {selectedProject.detailsUX.length > 0 && (
+                  <section className="mb-5">
+                    <h4 className={`font-display text-sm font-semibold mb-3 ${t1(light)}`}>UI/UX Design Contributions</h4>
+                    <ul className={`space-y-3 text-[12px] leading-relaxed ${t2(light)}`}>
+                      {selectedProject.detailsUX.map((detail) => (
+                        <li key={detail} className="flex gap-2"><span className="text-rose shrink-0">•</span><span>{detail}</span></li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {selectedProject.details && selectedProject.details.length > 0 && (
+                  <h4 className={`font-display text-sm font-semibold mb-3 ${t1(light)}`}>Development Contributions</h4>
+                )}
+                <ul
+                  className={`space-y-3 text-[12px] leading-relaxed ${t2(light)}`}
+                >
                   {selectedProject.details?.map((detail) => (
                     <li key={detail} className="flex gap-2">
                       <span className="text-rose shrink-0">•</span>
@@ -579,7 +604,11 @@ function Projects({ light }: { light: boolean }) {
 }
 
 function DesignSystem({ light }: { light: boolean }) {
-  const { processSteps: steps, tokens, capabilityCards } = portfolioContent.designSystem;
+  const {
+    processSteps: steps,
+    tokens,
+    capabilityCards,
+  } = portfolioContent.designSystem;
 
   const monoLbl = `text-[10px] font-semibold uppercase tracking-widest ${t2(light)} mb-5 block`;
 
@@ -589,7 +618,9 @@ function DesignSystem({ light }: { light: boolean }) {
         <div className="scroll-reveal">
           <Label>{portfolioContent.sections.designSystem.label}</Label>
           <H2 light={light}>{portfolioContent.sections.designSystem.title}</H2>
-          <Sub light={light}>{portfolioContent.sections.designSystem.description}</Sub>
+          <Sub light={light}>
+            {portfolioContent.sections.designSystem.description}
+          </Sub>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6 mt-12 mb-6">
@@ -674,7 +705,9 @@ function DesignSystem({ light }: { light: boolean }) {
                   >
                     {title}
                   </p>
-                  <p className={`text-[11px] mt-0.5 ${t2(light)}`}>{description}</p>
+                  <p className={`text-[11px] mt-0.5 ${t2(light)}`}>
+                    {description}
+                  </p>
                 </div>
               ))}
             </div>
@@ -736,7 +769,9 @@ function DesignSystem({ light }: { light: boolean }) {
             </span>
             <input
               type="text"
-              placeholder={portfolioContent.sections.designSystem.searchPlaceholder}
+              placeholder={
+                portfolioContent.sections.designSystem.searchPlaceholder
+              }
               className={`px-4 py-2 rounded-md text-[13px] border outline-none transition-all ${
                 light
                   ? "bg-[#FAFAFA] border-[#E4E4E7] text-[#18181B] placeholder-[#71717A]"
@@ -752,7 +787,9 @@ function DesignSystem({ light }: { light: boolean }) {
               >
                 <div className="w-[18px] h-[18px] rounded-sm bg-white ml-auto shadow-sm" />
               </div>
-              <span className={`text-[12px] ${t2(light)}`}>{portfolioContent.sections.designSystem.activeStatus}</span>
+              <span className={`text-[12px] ${t2(light)}`}>
+                {portfolioContent.sections.designSystem.activeStatus}
+              </span>
             </div>
           </div>
 
@@ -763,7 +800,11 @@ function DesignSystem({ light }: { light: boolean }) {
               border: "1px solid var(--color-accent-14)",
             }}
           >
-            <ShieldCheck size={18} className="shrink-0 mt-0.5" style={{ color: ROSE }} />
+            <ShieldCheck
+              size={18}
+              className="shrink-0 mt-0.5"
+              style={{ color: ROSE }}
+            />
             <p className="text-[12px] leading-relaxed" style={{ color: BLUSH }}>
               <strong>WCAG AA Compliant</strong> - All components maintain 4.5:1
               contrast ratio for normal text. Focus states use visible ring
@@ -784,7 +825,9 @@ function Experience({ light }: { light: boolean }) {
         <div className="scroll-reveal">
           <Label>{portfolioContent.sections.experience.label}</Label>
           <H2 light={light}>{portfolioContent.sections.experience.title}</H2>
-          <Sub light={light}>{portfolioContent.sections.experience.description}</Sub>
+          <Sub light={light}>
+            {portfolioContent.sections.experience.description}
+          </Sub>
         </div>
 
         <div className="relative max-w-3xl mx-auto mt-12">
@@ -796,76 +839,88 @@ function Experience({ light }: { light: boolean }) {
           />
 
           <div className="space-y-4">
-            {TIMELINE.filter((item) => item.type === "work").map((item, index) => (
-              <div
-                key={`${item.period}-${item.role}`}
-                className={`flex gap-6 group scroll-reveal delay-${Math.min(index + 1, 6)}`}
-              >
-                <div className="shrink-0 flex flex-col items-center pt-[14px]">
-                  <div
-                    className="w-7 h-7 rounded-full flex items-center justify-center transition-all"
-                    style={{
-                      background: item.type === "work" ? "var(--color-accent-12)" : "var(--color-overlay)",
-                      border: `1px solid ${item.type === "work" ? ROSE : PLUM}`,
-                      color: item.type === "work" ? ROSE : BLUSH,
-                      boxShadow: item.current ? `0 0 12px ${ROSE}50` : "none",
-                    }}
-                  >
-                    {item.type === "work" ? <Briefcase size={13} /> : <GraduationCap size={13} />}
-                  </div>
-                </div>
-
+            {TIMELINE.filter((item) => item.type === "work").map(
+              (item, index) => (
                 <div
-                  className="flex-1 card p-5"
-                  style={
-                    item.current
-                      ? { borderColor: "var(--color-accent-28)" }
-                      : {}
-                  }
+                  key={`${item.period}-${item.role}`}
+                  className={`flex gap-6 group scroll-reveal delay-${Math.min(index + 1, 6)}`}
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
-                    <div>
-                      <h3
-                        className={`font-bold text-[14px] ${t1(light)}`}
-                        style={{ fontFamily: "var(--font-display)" }}
-                      >
-                        {item.role}
-                      </h3>
-                      <p
-                        className="text-[13px] font-semibold mt-0.5"
-                        style={{ color: BLUSH }}
-                      >
-                        {item.company}
-                      </p>
+                  <div className="shrink-0 flex flex-col items-center pt-[14px]">
+                    <div
+                      className="w-7 h-7 rounded-full flex items-center justify-center transition-all"
+                      style={{
+                        background:
+                          item.type === "work"
+                            ? "var(--color-accent-12)"
+                            : "var(--color-overlay)",
+                        border: `1px solid ${item.type === "work" ? ROSE : PLUM}`,
+                        color: item.type === "work" ? ROSE : BLUSH,
+                        boxShadow: item.current ? `0 0 12px ${ROSE}50` : "none",
+                      }}
+                    >
+                      {item.type === "work" ? (
+                        <Briefcase size={13} />
+                      ) : (
+                        <GraduationCap size={13} />
+                      )}
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      {item.current && (
+                  </div>
+
+                  <div
+                    className="flex-1 card p-5"
+                    style={
+                      item.current
+                        ? { borderColor: "var(--color-accent-28)" }
+                        : {}
+                    }
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+                      <div>
+                        <h3
+                          className={`font-bold text-[14px] ${t1(light)}`}
+                          style={{ fontFamily: "var(--font-display)" }}
+                        >
+                          {item.role}
+                        </h3>
+                        <p
+                          className="text-[13px] font-semibold mt-0.5"
+                          style={{ color: BLUSH }}
+                        >
+                          {item.company}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        {item.current && (
+                          <span
+                            className="text-[10px] font-bold px-2 py-0.5 rounded-sm"
+                            style={{
+                              background: "var(--color-accent-10)",
+                              border: "1px solid var(--color-accent-22)",
+                              color: ROSE,
+                              fontFamily: "var(--font-mono)",
+                            }}
+                          >
+                            {portfolioContent.sections.experience.currentLabel}
+                          </span>
+                        )}
                         <span
-                          className="text-[10px] font-bold px-2 py-0.5 rounded-sm"
+                          className="text-[11px]"
                           style={{
-                            background: "var(--color-accent-10)",
-                            border: "1px solid var(--color-accent-22)",
-                            color: ROSE,
+                            color: PLUM,
                             fontFamily: "var(--font-mono)",
                           }}
                         >
-                          {portfolioContent.sections.experience.currentLabel}
+                          {item.period}
                         </span>
-                      )}
-                      <span
-                        className="text-[11px]"
-                        style={{ color: PLUM, fontFamily: "var(--font-mono)" }}
-                      >
-                        {item.period}
-                      </span>
+                      </div>
                     </div>
+                    <p className={`text-[13px] leading-relaxed ${t2(light)}`}>
+                      {item.description}
+                    </p>
                   </div>
-                  <p className={`text-[13px] leading-relaxed ${t2(light)}`}>
-                    {item.description}
-                  </p>
                 </div>
-              </div>
-            ))}
+              ),
+            )}
           </div>
         </div>
       </div>
@@ -882,7 +937,9 @@ function Education({ light }: { light: boolean }) {
         <div className="scroll-reveal">
           <Label>{portfolioContent.sections.education.label}</Label>
           <H2 light={light}>{portfolioContent.sections.education.title}</H2>
-          <Sub light={light}>{portfolioContent.sections.education.description}</Sub>
+          <Sub light={light}>
+            {portfolioContent.sections.education.description}
+          </Sub>
         </div>
 
         <div className="grid md:grid-cols-2 gap-4 max-w-5xl mx-auto mt-12">
@@ -906,13 +963,21 @@ function Education({ light }: { light: boolean }) {
                   <h3 className={`font-bold text-[14px] ${t1(light)}`}>
                     {item.role}
                   </h3>
-                  <p className="text-[13px] font-semibold mt-0.5" style={{ color: BLUSH }}>
+                  <p
+                    className="text-[13px] font-semibold mt-0.5"
+                    style={{ color: BLUSH }}
+                  >
                     {item.company}
                   </p>
-                  <p className="text-[11px] mt-1" style={{ color: PLUM, fontFamily: "var(--font-mono)" }}>
+                  <p
+                    className="text-[11px] mt-1"
+                    style={{ color: PLUM, fontFamily: "var(--font-mono)" }}
+                  >
                     {item.period}
                   </p>
-                  <p className={`text-[13px] leading-relaxed mt-3 ${t2(light)}`}>
+                  <p
+                    className={`text-[13px] leading-relaxed mt-3 ${t2(light)}`}
+                  >
                     {item.description}
                   </p>
                 </div>
@@ -932,7 +997,9 @@ function Contact({ light }: { light: boolean }) {
         <div className="scroll-reveal">
           <Label>{portfolioContent.sections.contact.label}</Label>
           <H2 light={light}>{portfolioContent.sections.contact.title}</H2>
-          <Sub light={light}>{portfolioContent.sections.contact.description}</Sub>
+          <Sub light={light}>
+            {portfolioContent.sections.contact.description}
+          </Sub>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6 max-w-4xl mx-auto mt-12">
@@ -943,14 +1010,20 @@ function Contact({ light }: { light: boolean }) {
             >
               {portfolioContent.sections.contact.contactOptionsTitle}
             </span>
-            <h3 className={`text-2xl font-bold ${t1(light)}`} style={{ fontFamily: "var(--font-display)" }}>
+            <h3
+              className={`text-2xl font-bold ${t1(light)}`}
+              style={{ fontFamily: "var(--font-display)" }}
+            >
               {portfolioContent.sections.contact.sendMessage}
             </h3>
             <p className={`text-[13px] leading-relaxed mt-3 mb-6 ${t2(light)}`}>
               {portfolioContent.sections.contact.contactOptionsDescription}
             </p>
             <div className="flex flex-col gap-3">
-              <a href={personalProfile.contact.emailUrl} className="btn btn-primary w-full">
+              <a
+                href={personalProfile.contact.emailUrl}
+                className="btn btn-primary w-full"
+              >
                 <Mail size={15} />
                 {portfolioContent.sections.contact.emailAction}
               </a>
@@ -1202,11 +1275,17 @@ function Footer({ light }: { light: boolean }) {
       >
         <p>{portfolioContent.footer.copyright}</p>
         <p style={{ fontFamily: "var(--font-mono)" }}>
-          <span style={{ color: ROSE }}>{portfolioContent.footer.technologies[0]}</span>
+          <span style={{ color: ROSE }}>
+            {portfolioContent.footer.technologies[0]}
+          </span>
           {" · "}
-          <span style={{ color: BLUSH }}>{portfolioContent.footer.technologies[1]}</span>
+          <span style={{ color: BLUSH }}>
+            {portfolioContent.footer.technologies[1]}
+          </span>
           {" · "}
-          <span style={{ color: CREAM }}>{portfolioContent.footer.technologies[2]}</span>
+          <span style={{ color: CREAM }}>
+            {portfolioContent.footer.technologies[2]}
+          </span>
         </p>
       </div>
     </footer>
@@ -1251,7 +1330,9 @@ export default function App() {
       {!DISABLED_SECTIONS.has("experience") && <Experience light={light} />}
       <Education light={light} />
       <Skills light={light} />
-      {!DISABLED_SECTIONS.has("design-system") && <DesignSystem light={light} />}
+      {!DISABLED_SECTIONS.has("design-system") && (
+        <DesignSystem light={light} />
+      )}
       <Contact light={light} />
       <Footer light={light} />
     </div>

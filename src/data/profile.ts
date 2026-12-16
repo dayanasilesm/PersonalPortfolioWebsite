@@ -1,5 +1,6 @@
 import profilePhoto from "../assets/images/my-photo.jpg";
 import cvFile from "../assets/docs/Dayana_Siles_CV_of.pdf";
+import cvUxFile from "../assets/docs/DayanaSilesCV_UX.pdf";
 
 const whatsappMessage =
   `Hi! I’d like to get in touch with you to schedule a meeting and discuss some ideas for my project.`;
@@ -9,7 +10,7 @@ export const personalProfile = {
   lastName: "Siles Miranda",
   fullName: "Dayana Alice Siles Miranda",
   initials: "DS",
-  professionalTitle: "Frontend Developer",
+  professionalTitle: "Front-End Engineer (Angular) & UI/UX Designer",
   specialties: "Angular Specialist",
   email: "dayana.siles.m@gmail.com",
   phone: "+59169471893",
@@ -40,4 +41,5 @@ export const personalProfile = {
     },
   },
   cvUrl: cvFile,
+  cvUxUrl: cvUxFile,
 } as const;

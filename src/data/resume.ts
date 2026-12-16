@@ -66,9 +66,31 @@ export const resumeContent = {
   ] satisfies SkillCategory[],
   projects: [
     {
-      id: "zack-report-generator",
+      id: "raio-learning-platform",
       category: "Angular",
       year: "2026 - Present",
+      metric: "Design System",
+      title: "RAIO English-Learning Platform",
+      description: "Design collaboration: translating Figma designs into consistent, reusable UI and contributing to the design system of a cross-platform application. RAIO is an English-learning platform for professionals, maintained as an Angular/Nx monorepo with a student portal and an internal management portal.",
+      tags: ["Angular 22", "TypeScript", "Nx", "Node.js", "pnpm", "RxJS", "Angular Signals", "HTML", "SCSS", "Angular Material", "Angular CDK", "@kale-anders/dls", "Storybook", "Vite", "REST APIs", "Stripe.js", "AWS Amplify Auth", "Firebase", "Transloco", "Schedule-X", "Chart.js", "Microsoft Clarity", "Vercel Analytics", "Vitest", "ESLint", "Prettier", "Husky", "Commitlint", "GitHub Actions", "Vercel", "GitHub Packages", "Figma"],
+      details: [
+        "Improved responsive layouts for profile and subscription screens, and refined lesson-menu colors and status indicators.",
+        "Developed the My Subscription experience, including subscription summaries, payment methods, and payment history.",
+        "Integrated billing services to retrieve transaction history and support listing, editing, and deleting saved payment methods.",
+        "Built reusable subscription UI components and design-system updates, including mobile payment history, badges, and card-brand validation.",
+        "Enhanced learning flows by refining effective-repetition behavior and story and lesson interactions, and fixed a media-player dialog issue.",
+        "Contributed fixes across the platform and shared tests.",
+      ],
+      detailsUX: [
+        "Translated Figma designs into consistent, reusable UI by contributing to the design system of a cross-platform application.",
+        "Documented a component library in Storybook, shared across projects, to keep the visual language consistent across the product.",
+        "Created shared components with SCSS and Angular Material to avoid duplicated UI code and improve the quality and consistency of the interface.",
+      ],
+    },
+    {
+      id: "zack-report-generator",
+      category: "Angular",
+      year: "2026",
       metric: "-20% Load Time",
       title: "Zack Report Generator",
       description: "Report generator and appointment scheduling application integrated with Microsoft Teams. Led the Angular v16 to v20 upgrade, migrated to Standalone Components, introduced Signals and Control Flow, integrated Microsoft Graph/Teams REST APIs, and built attendance reporting features.",
@@ -85,6 +107,12 @@ export const resumeContent = {
         "Set up Husky, Commitlint, and ESLint to improve developer experience and standardize commit history.",
         "Maintained unit tests with Jest and ensured the CI pipeline validated test cases and code coverage.",
         "Leveraged Claude Code and Antigravity to accelerate the Angular migration and automate repetitive refactoring work.",
+      ],
+      detailsUX: [
+        "Designed the appointment scheduling interface with direct Microsoft Teams integration, automating meeting creation.",
+        "Kept the UI/UX consistent across the whole application by unifying Tailwind CSS, Angular Material, and Bootstrap.",
+        "Refactored components into generic, reusable pieces shared across multiple views.",
+        "Applied UX principles and worked directly with the development team to improve the final product experience.",
       ],
     },
     {
@@ -107,6 +135,11 @@ export const resumeContent = {
         "Built a scalable SCSS architecture using BEM and modern @use modules.",
         "Used Docker, monitored Jenkins CI/CD jobs, and maintained Jest, Jasmine, and Karma unit tests.",
       ],
+      detailsUX: [
+        "Architected and maintained a shared UI component library (design system) that kept visual and structural consistency across multiple micro-frontends.",
+        "Applied the Smart/Dumb component pattern to build generic presentational components focused on UI rendering.",
+        "Validated design standards in code reviews while mentoring 3 junior developers and temporarily leading as Frontend Technical Lead.",
+      ],
     },
     {
       id: "traveler-pwa",
@@ -121,6 +154,10 @@ export const resumeContent = {
         "Implemented offline-first capabilities by persisting map data locally with IndexedDB.",
         "Integrated interactive, fully offline maps using Leaflet.",
         "Configured Service Workers and caching strategies for fast, reliable reloads.",
+      ],
+      detailsUX: [
+        "Designed a responsive, fluid experience across different mobile devices, even under unstable network conditions.",
+        "Integrated interactive maps with Leaflet, prioritizing usability in offline navigation.",
       ],
     },
     {
@@ -137,26 +174,38 @@ export const resumeContent = {
         "Built and maintained RESTful backend services in Python.",
         "Designed relational database architecture, optimized SQL queries, and managed GitLab CI/CD pipelines.",
       ],
+      detailsUX: [
+        "Designed and built responsive, user-friendly Angular interfaces for event tracking and management.",
+      ],
     },
   ] satisfies ProjectItem[],
   timeline: [
     {
-      id: "zack-report-generator-experience",
-      period: "2026 - Present",
+      id: "raio-experience",
+      period: "Nov 2026 - Present",
       type: "work",
       current: true,
-      role: "Frontend Developer - Zack Project",
+      role: "Frontend Developer (UX/UI focus) - RAIO Project",
+      company: "RAIO",
+      description: "Design collaboration: turning Figma designs into reusable UI and contributing to the product design system with Storybook. Building subscription, billing, and learning experiences in an Angular/Nx monorepo.",
+    },
+    {
+      id: "zack-report-generator-experience",
+      period: "Jan 2026 - Oct 2026",
+      type: "work",
+      current: false,
+      role: "Full Stack Developer (UX/UI focus) - Zack Project",
       company: "Jalasoft",
-      description: "Leading the Angular modernization, Microsoft Teams integration, reporting features, reusable components, Docker workflows, CI validation, and AI-assisted refactoring.",
+      description: "Design collaboration: designed the scheduling interface and kept UI/UX consistent across the application. Owned the Angular 16 to 20 migration, built a Storybook component library, and integrated Microsoft Teams and reporting features.",
     },
     {
       id: "vipre-experience",
       period: "2021 - 2025",
       type: "work",
       current: false,
-      role: "Frontend Developer - Vipre Project",
+      role: "Frontend Developer (UX/UI focus) - Vipre Project",
       company: "Jalasoft",
-      description: "Owned frontend architecture for a micro-frontend product, acted as Technical Lead, mentored three developers, established component patterns, and collaborated on UX decisions.",
+      description: "Design collaboration: architected a shared design system across 3 micro-frontends and applied WCAG principles and Figma prototypes. Served as Technical Lead for 3 months and mentored 3 junior developers.",
     },
     {
       id: "traveler-experience",
@@ -165,7 +214,7 @@ export const resumeContent = {
       current: false,
       role: "Frontend Developer - Traveler Project",
       company: "Jalasoft",
-      description: "Engineered a responsive offline-first PWA with IndexedDB, Leaflet maps, service workers, and reliable caching for mobile users.",
+      description: "Design collaboration: designed a responsive, mobile-friendly experience for offline navigation. Engineered an offline-first PWA with IndexedDB, Leaflet maps, and Service Workers.",
     },
     {
       id: "jalasoft-foundation-experience",
@@ -174,7 +223,7 @@ export const resumeContent = {
       current: false,
       role: "Full Stack Developer / Lead Software Developer",
       company: "Jalasoft Foundation",
-      description: "Developed Angular interfaces, Python REST services, relational databases, SQL queries, and GitLab CI/CD pipelines across several SCRUM projects.",
+      description: "Design collaboration: designed responsive, user-friendly interfaces for event tracking and management. Delivered Angular frontends, Python REST services, SQL databases, and GitLab CI/CD pipelines across SCRUM projects.",
     },
     {
       id: "masters-ai-software-product-development",
